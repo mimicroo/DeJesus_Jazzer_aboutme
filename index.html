@@ -1,0 +1,228 @@
+<!DOCTYPE html> <!-- html5 ang version -->
+<html lang="en"> <!-- english ang language -->
+<head> <!-- head section ng website ko -->
+    <meta charset="UTF-8"> <!-- tungkol sa special character -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- para sa responsive design -->
+    <title>Home - Jazzer De Jesus</title> <!-- title ng website ko -->
+</head> <!-- end ng head section -->
+<body> <!-- body ng website ko -->
+    <nav> <!--Navigation ng home, about at gallery-->
+        <ul> <!-- unordered list para sa navigation -->
+            <li><a href="index.html">Home</a></li> <!-- link papunta sa home page -->
+            <li><a href="about.html">About</a></li> <!-- link papunta sa about page -->
+            <li><a href="gallery.html">Gallery</a></li> <!-- link papunta sa gallery page -->
+        </ul> <!-- end ng unordered list -->
+    </nav> <!-- end ng navigation -->
+
+    <h1 style="text-align:center">Welcome to My Personal Website</h1> <!-- heading ng website ko -->
+
+<!-------------------------------------------------------  JAVASCRIPT Content  --------------------------------------------------------------------->
+<section class="content">
+    <h1 class="glow" id="typing-text"></h1> <!-- Element kung saan lalabas yung typed text -->
+</section>
+
+<script>
+    const text = "Hello! I am Jazzer De Jesus. I am a college student exploring networking, cybersecurity, ethical hacking, and tech. Right now, I am creating this portfolio website with a hacker-style design!";
+    // Ang buong text na ite-type character by character
+
+    const typingElement = document.getElementById("typing-text"); 
+    // Kunin yung HTML element gamit ang ID para dito natin ilalagay yung text
+
+    let index = 0; 
+    // Simula ng counter/pointer sa text, para malaman natin kung anong character ang ite-type
+
+    function type() { 
+        // Function na magta-type ng bawat character
+        if (index < text.length) { 
+            // Check kung may natitirang character pa sa text
+            typingElement.innerHTML += text.charAt(index); 
+            // Idagdag sa HTML element yung kasalukuyang character
+            index++; 
+            // Dagdagan ang index para sa susunod na character
+            setTimeout(type, 50); 
+            // Delay bago i-call ulit ang function, dito kontrolado yung typing speed (50ms)
+        }
+    }
+
+    window.onload = type; 
+    // Kapag nag-load na yung page, magsimula agad ang typing effect
+</script>
+<!-------------------------------------------------------  END of JAVASCRIPT Content  --------------------------------------------------------------------->
+
+<h4 style="text-align: center;">Here, you will get to know more about who I am, what I enjoy doing, and what my goals are.</h4>  <!-- print ung text -->
+    
+</body> <!-- end ng body -->
+</html> <!-- end ng html document -->
+
+<!-------------------------------------------------------  CCS  --------------------------------------------------------------------->
+<style>
+* {
+    /* Tinatanggal lahat ng default margin at padding, tapos set ang font sa Courier New para sa hacker look */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+
+/* ===== Body ===== */
+body {
+    /* Background black, neon green text, flex layout para sa vertical stacking, pwede nang mag-scroll yung page */
+    background-color: #000;
+    color: #00ff66;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* ✅ bago: nag-enable ng scroll */
+}
+
+/* ===== Matrix background ===== */
+.matrix {
+    /* Fixed layer sa background para sa falling letters, behind lahat ng content */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: black;
+    overflow: hidden;
+}
+
+.matrix span {
+    /* Individual falling letters: green color at may falling animation */
+    position: absolute;
+    top: -100px;
+    color: #00ff66;
+    font-size: 16px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    /* Animation ng letters na bumabagsak pababa at fade out */
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ===== Navigation ===== */
+nav {
+    /* Semi-transparent nav bar with green border sa bottom, naka-stack sa ibabaw ng matrix */
+    position: relative;
+    z-index: 1;
+    background-color: rgba(0,0,0,0.7);
+    padding: 15px 0;
+    border-bottom: 1px solid #00ff66;
+}
+
+nav ul {
+    /* Inayos nav items sa row at centered */
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    /* Space sa pagitan ng nav items */
+    margin: 0 20px;
+}
+
+nav ul li a {
+    /* Style ng links: neon green at bold */
+    text-decoration: none;
+    color: #00ff66;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    /* Glow effect kapag hover sa nav links */
+    text-shadow: 0 0 5px #00ff66, 0 0 15px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Main Content ===== */
+.content {
+    /* Centers content vertically at horizontally, may padding at naka-stack sa ibabaw ng matrix */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.content h1 {
+    /* Malaking heading na neon green at may pulsing glow animation */
+    font-size: 40px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66, 0 0 40px #00ff66;
+    animation: pulse 2s infinite;
+}
+
+.content p {
+    /* Paragraph: max width para readable, spacing sa ilalim, line-height para hindi siksik */
+    max-width: 700px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* ===== HR ===== */
+hr {
+    /* Green horizontal line, ginagamit sa separation ng content */
+    border: none;
+    border-top: 2px solid #00ff66; /* green line */
+    margin: 20px 0; /* space sa taas at baba */
+}
+
+/* ===== Buttons ===== */
+.btn {
+    /* Green outlined button, transparent background */
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: 2px solid #00ff66;
+    background: transparent;
+    color: #00ff66;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    /* Button glow on hover, background green, text black */
+    background: #00ff66;
+    color: black;
+    box-shadow: 0 0 10px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Footer ===== */
+footer {
+    /* Semi-transparent footer with green top border, text centered */
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.7);
+    border-top: 1px solid #00ff66;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Pulse animation ===== */
+@keyframes pulse {
+    /* Glow pulse animation for headings */
+    0% { text-shadow: 0 0 5px #00ff66; }
+    50% { text-shadow: 0 0 25px #00ff66; }
+    100% { text-shadow: 0 0 5px #00ff66; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    /* Stack nav items vertically sa small screens */
+    nav ul {
+        flex-direction: column;
+    }
+    nav ul li {
+        margin: 10px 0;
+    }
+}
+
+</style>

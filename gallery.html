@@ -1,0 +1,212 @@
+<!DOCTYPE html> <!-- html5 ang version -->
+<html lang="en"> <!-- english ang language -->
+<head> <!-- head section ng website ko -->
+    <meta charset="UTF-8"> <!-- tungkol sa special character -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- para sa responsive design -->
+    <title>Gallery - Jazzer De Jesus</title> <!-- title ng gallery page -->
+</head> <!-- end ng head section -->
+<body> <!-- body ng gallery page -->
+    <nav> <!--Navigation ng home, about at gallery-->
+        <ul>  <!-- unordered list para sa navigation -->
+            <li><a href="index.html">Home</a></li> <!-- link papunta sa home page -->
+            <li><a href="about.html">About</a></li> <!-- link papunta sa about page -->
+            <li><a href="gallery.html">Gallery</a></li> <!-- link papunta sa gallery page -->
+        </ul> <!-- end ng unordered list -->
+    </nav> <!-- end ng navigation -->
+
+    <h1 style="text-align:center">My Gallery</h1>
+    <hr> <!-- horizontal line para sa separation ng heading at content -->
+    <h4 style="text-align: center;"> This gallery shows images that represent my interests, hobbies, and goals.</h4> <!-- heading para sa introduction ng gallery -->
+    <hr> 
+
+    <img src="Cybersecurity_certiprof.webp" alt="Ethical Hacking" width="500" height="400" style="display:block; margin:0 auto;"> <!-- image nang cybersec -->
+    <p style="text-align: center;">This image is about my interest in cybersecurity.</p> 
+    <hr>
+
+    <img src="strong-man-training-gym_1303-23478.avif" alt="Gym" width="500" height="400" style="display:block; margin:0 auto;"> <!-- image nang gym -->
+    <p style="text-align: center;">This image is about my hobby of going to the gym to stay healthy.</p>
+    <hr>
+
+    <img src="pc_main_electric_guitars_na.jpg" alt="Guitar" width="500" height="400" style="display:block; margin:0 auto;"> <!-- image nang gitara -->
+    <p style="text-align: center;">This image is about my hobby of playing the guitar.</p>
+    <hr>
+
+    <img src="5118ca987b12d2b60bc24bb408d7d4b9811cbd1cf28485d731951b9076f127c0_thumb.webp" alt="Anime" width="500" height="400" style="display:block; margin:0 auto;"> <!-- image nang anime -->
+    <p style="text-align: center;">This image is about my interest in watching H anime.</p>
+    <hr>
+
+</body>
+</html>
+
+<style>
+
+* {
+    /* Tinatanggal lahat ng default margin at padding, at set ang font sa Courier New */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+
+/* ===== Body ===== */
+body {
+    /* Black background, green text, flex layout for vertical stacking, pwede nang mag-scroll */
+    background-color: #000;
+    color: #00ff66;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* pede na ma scroll  */
+}
+
+/* ===== HR ===== */
+hr {
+    /* Green horizontal line para sa separation ng content */
+    border: none;
+    border-top: 2px solid #00ff66;
+    margin: 20px 0;
+}
+
+/* ===== Matrix background ===== */
+.matrix {
+    /* Layer sa ilalim para sa falling letters (hacker effect) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: black;
+    overflow: hidden;
+}
+
+.matrix span {
+    /* Individual falling letters, green at may animation */
+    position: absolute;
+    top: -100px;
+    color: #00ff66;
+    font-size: 16px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ===== Navigation ===== */
+nav {
+    /* Semi-transparent nav bar, naka-stack sa ibabaw ng matrix, may green bottom border */
+    position: relative;
+    z-index: 1;
+    background-color: rgba(0,0,0,0.7);
+    padding: 15px 0;
+    border-bottom: 1px solid #00ff66;
+}
+
+nav ul {
+    /* Nav items arranged in row, centered */
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    /* Space sa pagitan ng nav items */
+    margin: 0 20px;
+}
+
+nav ul li a {
+    /* Links: neon green at bold */
+    text-decoration: none;
+    color: #00ff66;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    /* Glow effect kapag hover sa links */
+    text-shadow: 0 0 5px #00ff66, 0 0 15px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Main Content ===== */
+.content {
+    /* Centers content vertically at horizontally, may padding, naka-stack sa ibabaw ng matrix */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.content h1 {
+    /* Large heading, neon glow, may pulsing animation */
+    font-size: 40px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66, 0 0 40px #00ff66;
+    animation: pulse 2s infinite;
+}
+
+.content p {
+    /* Paragraph: readable max width, spacing, line-height */
+    max-width: 700px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66, 0 0 15px #00ff66, 0 0 25px #00ff66; /* glow effect */
+}
+
+/* ===== Buttons ===== */
+.btn {
+    /* Green outlined button, transparent background */
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: 2px solid #00ff66;
+    background: transparent;
+    color: #00ff66;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    /* Button glow on hover, background green, text black */
+    background: #00ff66;
+    color: black;
+    box-shadow: 0 0 10px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Footer ===== */
+footer {
+    /* Semi-transparent footer with green top border, text centered */
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.7);
+    border-top: 1px solid #00ff66;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Pulse animation ===== */
+@keyframes pulse {
+    /* Glow pulse animation for headings */
+    0% { text-shadow: 0 0 5px #00ff66; }
+    50% { text-shadow: 0 0 25px #00ff66; }
+    100% { text-shadow: 0 0 5px #00ff66; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    /* Stack nav items vertically sa small screens */
+    nav ul {
+        flex-direction: column;
+    }
+    nav ul li {
+        margin: 10px 0;
+    }
+}
+</style>

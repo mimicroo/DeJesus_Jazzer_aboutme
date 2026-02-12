@@ -1,0 +1,246 @@
+<!DOCTYPE html> <!-- html5 ang version -->
+<html lang="en"> <!-- english ang language -->
+<head> <!-- head section ng website ko -->
+    <meta charset="UTF-8"> <!-- tungkol sa special character -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- para sa responsive design -->
+    <title>About Me - Jazzer De Jesus</title> <!-- title ng about page -->
+</head> <!-- end ng head section -->
+<body> <!-- body ng about page -->
+    <nav> <!--Navigation ng home, about at gallery-->
+        <ul>
+            <li><a href="index.html">Home</a></li> <!-- link papunta sa home page -->
+            <li><a href="about.html">About</a></li> <!-- link papunta sa about page -->
+            <li><a href="gallery.html">Gallery</a></li> <!-- link papunta sa gallery page -->
+        </ul> <!-- end ng unordered list -->
+    </nav> <!-- end ng navigation -->
+
+    <h1 style="text-align:center">About Me</h1> <!-- heading ng about page -->
+
+<section class="content">
+    <!-- Paragraph placeholders for typing effect -->
+    <p id="para1"></p>
+    <p id="para2"></p>
+    <p id="para3"></p>
+    <p id="para4"></p>
+</section>
+
+<script>
+    // ===== Paragraphs =====
+    const para1 = "I am Jazzer De Jesus, a 20-year-old college student with a strong interest in technology, especially computers and networking.";
+    const para2 = "I am particularly interested in ethical hacking, which focuses on finding and fixing security vulnerabilities to protect systems. My goal is to become a good hacker who uses skills responsibly to improve cybersecurity.";
+    const para3 = "In my free time, I like going to the gym to stay healthy. I also enjoy playing the guitar, watching anime, and playing online games.";
+    const para4 = "My main goal is to become successful in the field of cybersecurity and help protect digital systems and information.";
+
+    // ===== Typing function =====
+    function typeText(elementId, text, speed, callback) {
+        // elementId = id ng paragraph
+        // text = content ng paragraph
+        // speed = milliseconds per character
+        // callback = next paragraph function
+        let index = 0; // simula ng counter para sa bawat character na ite-type
+        const element = document.getElementById(elementId); // kuha element sa HTML gamit ang id
+
+        function typeChar() { // function na magta-type ng bawat character
+            if(index < text.length) { // check kung may natitirang character na ite-type
+                element.innerHTML += text.charAt(index); // idagdag sa HTML element yung kasalukuyang character
+                index++; // dagdagan ang index para sa next character
+                setTimeout(typeChar, speed); // magdelay bago magsunod na character
+            } else if(callback) { // kapag tapos na lahat ng character
+                callback(); // kapag tapos na, start next paragraph
+            }
+        }
+
+        typeChar(); // initial call para magsimula yung typing effect
+    }
+
+    // ===== Start typing one by one =====
+    window.onload = function() {
+        typeText("para1", para1, 30, function(){
+            typeText("para2", para2, 30, function(){
+                typeText("para3", para3, 30, function(){
+                    typeText("para4", para4, 30);
+                });
+            });
+        });
+    }
+</script>
+
+</body> <!-- end ng body -->
+</html> <!-- end ng html document -->
+
+<!-------------------------------------------------------  CCS  --------------------------------------------------------------------->
+<style>
+
+* {
+    /* Tinatanggal lahat ng default margin at padding, at set ang font sa Courier New para sa hacker-style */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+
+/* ===== Body ===== */
+body {
+    /* Black background, neon green text, flex layout para sa vertical stacking, pwede nang mag-scroll */
+    background-color: #000;
+    color: #00ff66;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* ✅ scroll enable */
+}
+
+/* ===== Matrix background ===== */
+.matrix {
+    /* Background layer ng falling letters (hacker-style effect) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: black;
+    overflow: hidden;
+}
+
+.matrix span {
+    /* Individual falling letters, green at may animation */
+    position: absolute;
+    top: -100px;
+    color: #00ff66;
+    font-size: 16px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    /* Letters bumabagsak from top to bottom at fade out */
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ===== Navigation ===== */
+nav {
+    /* Semi-transparent nav bar with neon green bottom border, naka-stack sa ibabaw ng matrix */
+    position: relative;
+    z-index: 1;
+    background-color: rgba(0,0,0,0.7);
+    padding: 15px 0;
+    border-bottom: 1px solid #00ff66;
+}
+
+nav ul {
+    /* Nav items arranged in row, centered */
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    /* Space sa pagitan ng nav items */
+    margin: 0 20px;
+}
+
+nav ul li a {
+    /* Style ng links: neon green at bold */
+    text-decoration: none;
+    color: #00ff66;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    /* Glow effect kapag hover sa links */
+    text-shadow: 0 0 5px #00ff66, 0 0 15px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Main Content ===== */
+.content {
+    /* Centers content vertically at horizontally, may padding, naka-stack sa ibabaw ng matrix */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.content h1 {
+    /* Large heading, neon glow, may pulsing animation */
+    font-size: 40px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66, 0 0 40px #00ff66;
+    animation: pulse 2s infinite;
+}
+
+.content p {
+    /* Paragraph: readable max width, spacing, line-height */
+    max-width: 700px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    /* Glow effect sa text */
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66, 0 0 15px #00ff66, 0 0 25px #00ff66;
+}
+
+/* ===== HR ===== */
+hr {
+    /* Green horizontal line, ginagamit sa separation ng content */
+    border: none;
+    border-top: 2px solid #00ff66;
+    margin: 20px 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    /* Green outlined button, transparent background */
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: 2px solid #00ff66;
+    background: transparent;
+    color: #00ff66;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    /* Button glow on hover, background green, text black */
+    background: #00ff66;
+    color: black;
+    box-shadow: 0 0 10px #00ff66, 0 0 30px #00ff66;
+}
+
+/* ===== Footer ===== */
+footer {
+    /* Semi-transparent footer with green top border, text centered */
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.7);
+    border-top: 1px solid #00ff66;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Pulse animation ===== */
+@keyframes pulse {
+    /* Glow pulse animation for headings */
+    0% { text-shadow: 0 0 5px #00ff66; }
+    50% { text-shadow: 0 0 25px #00ff66; }
+    100% { text-shadow: 0 0 5px #00ff66; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    /* Stack nav items vertically sa small screens */
+    nav ul {
+        flex-direction: column;
+    }
+    nav ul li {
+        margin: 10px 0;
+    }
+}
+
+</style>
